@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Cuenta Regresiva para Navidad</title>
-  <meta name="description" content="Cuenta regresiva tradicional en vivo rumbo a la Navidad 2026 con nieve, guirnalda iluminada, fuegos artificiales interactivos y vista previa de widget Android 4x1.">
+  <meta name="description" content="Cuenta regresiva tradicional en vivo rumbo a la Navidad 2026 con nieve, guirnalda iluminada y fuegos artificiales festivos.">
   <meta name="theme-color" content="#5C0406">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
 
   <!-- Open Graph -->
   <meta property="og:title" content="Cuenta Regresiva para Navidad">
-  <meta property="og:description" content="Viví la espera hacia Navidad 2026 con calidez hogareña, nieve mágica, fuegos artificiales interactivos y widget Android compacto 4x1.">
+  <meta property="og:description" content="Viví la espera hacia Navidad 2026 con calidez hogareña, nieve mágica y fuegos artificiales interactivos.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:image" content="./icons/icon-512.png">
@@ -73,6 +73,8 @@
       margin: 0;
       min-height: 100vh;
       min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
       font-family: var(--font-sans);
       color: var(--festive-white);
       background-color: var(--crimson-deep);
@@ -115,12 +117,6 @@
     :where(a, button):focus-visible {
       outline: 3px solid var(--gold-champagne);
       outline-offset: 3px;
-    }
-
-    .parchment-card :where(a, button):focus-visible {
-      outline: 3px solid var(--crimson-deep);
-      outline-offset: 3px;
-      box-shadow: 0 0 0 6px var(--gold-bright);
     }
 
     /* Capa de fuegos artificiales SIEMPRE POR ENCIMA DE TODO */
@@ -277,18 +273,19 @@
       }
     }
 
-    /* Contenedor principal */
+    /* Contenedor principal centrado verticalmente */
     .page-shell {
       position: relative;
       z-index: 20;
+      flex: 1;
       width: 100%;
       max-width: 920px;
       margin: 0 auto;
-      padding: 8px 16px 28px;
+      padding: 18px 16px 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 36px;
+      justify-content: center;
     }
 
     /* Tarjeta de Pergamino */
@@ -296,7 +293,7 @@
       position: relative;
       width: 100%;
       max-width: 780px;
-      padding: clamp(28px, 5vw, 48px) clamp(18px, 4.5vw, 46px) clamp(24px, 4vw, 38px);
+      padding: clamp(28px, 5vw, 48px) clamp(18px, 4.5vw, 46px) clamp(28px, 4.5vw, 44px);
       border-radius: 22px;
       background-color: var(--parchment-light);
       background-image:
@@ -421,7 +418,7 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: clamp(10px, 2.4vw, 18px);
-      margin-bottom: 26px;
+      margin-bottom: 0;
     }
 
     @media (max-width: 479px) {
@@ -485,7 +482,7 @@
 
     /* Banner de celebración 25/12/2026 */
     .celebration-banner {
-      margin: 0 auto 24px;
+      margin: 0 auto;
       padding: 22px 20px;
       border-radius: 16px;
       background: linear-gradient(145deg, var(--crimson-rich) 0%, var(--crimson-deep) 100%);
@@ -517,534 +514,6 @@
       color: var(--parchment-light);
     }
 
-    /* Botones de acción */
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 12px 14px;
-      margin-bottom: 12px;
-    }
-
-    .btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 46px;
-      padding: 11px 22px;
-      border-radius: 999px;
-      font-family: var(--font-sans);
-      font-size: 0.94rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.22s ease, background-color 0.2s ease, border-color 0.2s ease;
-      overflow: hidden;
-      text-decoration: none;
-    }
-
-    .btn:active {
-      transform: translateY(1px) scale(0.99);
-    }
-
-    .btn-primary {
-      color: var(--festive-white);
-      background: linear-gradient(135deg, #A80A12 0%, var(--crimson-rich) 48%, var(--crimson-deep) 100%);
-      border: 2px solid var(--gold-classic);
-      box-shadow:
-        0 8px 18px rgba(92, 4, 6, 0.34),
-        inset 0 1px 0 rgba(252, 232, 166, 0.45);
-    }
-
-    .btn-primary::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 65%;
-      height: 100%;
-      background: linear-gradient(105deg, transparent 0%, rgba(252, 232, 166, 0.38) 50%, transparent 100%);
-      transform: skewX(-18deg);
-      transition: left 0.55s ease;
-      pointer-events: none;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold-bright);
-      box-shadow:
-        0 12px 24px rgba(92, 4, 6, 0.42),
-        0 0 18px rgba(240, 194, 67, 0.32),
-        inset 0 1px 0 rgba(252, 232, 166, 0.6);
-    }
-
-    .btn-primary:hover::before {
-      left: 145%;
-    }
-
-    .btn-secondary {
-      color: var(--crimson-deep);
-      background: linear-gradient(180deg, var(--parchment-light) 0%, var(--parchment-warm) 100%);
-      border: 2px solid var(--gold-classic);
-      box-shadow:
-        0 5px 12px rgba(92, 4, 6, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-
-    .btn-secondary:hover {
-      transform: translateY(-2px);
-      background: linear-gradient(180deg, #FFFFFF 0%, var(--parchment-light) 100%);
-      border-color: var(--gold-bright);
-      box-shadow: 0 8px 18px rgba(92, 4, 6, 0.18);
-    }
-
-    .btn-secondary[aria-pressed="true"] {
-      background: linear-gradient(180deg, var(--parchment-edge) 0%, #DFCFAF 100%);
-      border-color: var(--crimson-deep);
-    }
-
-    .sky-hint {
-      margin: 0;
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: #6B2325;
-    }
-
-    /* ============================================================
-       SECCIÓN 2: WIDGET ANDROID (Versión 4: Compacto 4x1)
-       ============================================================ */
-    .widget-showcase {
-      width: 100%;
-      max-width: 780px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-      padding: 24px 18px 28px;
-      border-radius: 22px;
-      background: linear-gradient(180deg, rgba(46, 3, 5, 0.68) 0%, rgba(30, 1, 3, 0.82) 100%);
-      border: 1.5px solid rgba(212, 175, 55, 0.45);
-      box-shadow: 0 18px 42px rgba(18, 0, 2, 0.5), inset 0 1px 0 rgba(252, 232, 166, 0.14);
-      backdrop-filter: blur(6px);
-    }
-
-    .widget-showcase-header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      text-align: center;
-      width: 100%;
-    }
-
-    .widget-showcase-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(1rem, 2.5vw, 1.24rem);
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--gold-champagne);
-      text-transform: uppercase;
-    }
-
-    /* Toggle segmentado accesible */
-    .widget-toggle {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 999px;
-      background: rgba(26, 1, 2, 0.78);
-      border: 1.5px solid rgba(212, 175, 55, 0.55);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
-    }
-
-    .widget-toggle-btn {
-      min-height: 38px;
-      padding: 7px 16px;
-      border: none;
-      border-radius: 999px;
-      background: transparent;
-      color: var(--parchment-warm);
-      font-family: var(--font-sans);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .widget-toggle-btn:hover {
-      color: var(--gold-champagne);
-    }
-
-    .widget-toggle-btn[aria-pressed="true"] {
-      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-classic) 100%);
-      color: var(--crimson-velvet);
-      font-weight: 700;
-      box-shadow: 0 2px 10px rgba(240, 194, 67, 0.35);
-    }
-
-    /* Escenario de vista previa (Aislada vs Home Screen Android) */
-    .widget-preview-stage {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      transition: padding 0.28s ease;
-    }
-
-    /* Modo aislado por defecto cuando no tiene .home-screen-active */
-    .android-phone-frame {
-      width: 100%;
-      max-width: 492px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 14px;
-      border-radius: 20px;
-      background: radial-gradient(circle at 50% 50%, rgba(139, 0, 0, 0.28) 0%, rgba(28, 1, 3, 0.52) 100%);
-      border: 1px dashed rgba(212, 175, 55, 0.32);
-      transition: all 0.32s ease;
-    }
-
-    .android-status-bar,
-    .android-home-clock,
-    .android-app-dock,
-    .android-gesture-bar {
-      display: none;
-    }
-
-    /* Modo Vista previa en Pantalla de Inicio Android */
-    .widget-preview-stage.home-screen-active .android-phone-frame {
-      position: relative;
-      max-width: 486px;
-      padding: 14px 12px 12px;
-      border-radius: 36px;
-      border: 3px solid #2D2627;
-      background:
-        radial-gradient(circle at 25% 18%, rgba(240, 194, 67, 0.22) 0%, transparent 40%),
-        radial-gradient(circle at 80% 35%, rgba(46, 125, 66, 0.34) 0%, transparent 48%),
-        radial-gradient(circle at 35% 85%, rgba(139, 0, 0, 0.52) 0%, transparent 55%),
-        linear-gradient(165deg, #2D0609 0%, #190D12 48%, #0E1B13 100%);
-      box-shadow:
-        0 24px 50px rgba(0, 0, 0, 0.65),
-        inset 0 0 0 2px rgba(255, 255, 255, 0.08),
-        inset 0 0 40px rgba(212, 175, 55, 0.08);
-      overflow: hidden;
-    }
-
-    /* Bokeh difuminado de fondo de pantalla navideño */
-    .widget-preview-stage.home-screen-active .android-phone-frame::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 18% 45%, rgba(252, 232, 166, 0.14) 0 18px, transparent 42px),
-        radial-gradient(circle at 84% 22%, rgba(252, 232, 166, 0.12) 0 12px, transparent 32px),
-        radial-gradient(circle at 74% 72%, rgba(240, 194, 67, 0.11) 0 22px, transparent 46px);
-      filter: blur(4px);
-    }
-
-    .widget-preview-stage.home-screen-active .android-status-bar {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 2px 12px 12px;
-      font-family: 'Inter', var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--festive-white);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .android-status-icons {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      opacity: 0.94;
-    }
-
-    .android-camera-punch {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #090607;
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 0 3px rgba(60, 110, 180, 0.45);
-    }
-
-    .widget-preview-stage.home-screen-active .android-home-clock {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 4px 0 18px;
-      text-align: center;
-      color: var(--festive-white);
-    }
-
-    .android-hero-time {
-      font-family: 'Inter', var(--font-sans);
-      font-size: 2.35rem;
-      font-weight: 600;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-    }
-
-    .android-hero-date {
-      margin-top: 4px;
-      font-family: 'Inter', var(--font-sans);
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: rgba(255, 253, 249, 0.86);
-      text-transform: capitalize;
-    }
-
-    .android-widget-slot {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      display: flex;
-      justify-content: center;
-    }
-
-    .widget-preview-stage.home-screen-active .android-app-dock {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin: 22px 0 14px;
-      padding: 0 8px;
-    }
-
-    .android-app-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      user-select: none;
-    }
-
-    .android-app-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      display: grid;
-      place-items: center;
-      color: var(--festive-white);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    }
-
-    .android-app-icon--msg { background: linear-gradient(145deg, #2E7D42, #154924); }
-    .android-app-icon--cam { background: linear-gradient(145deg, #4E5461, #272B33); }
-    .android-app-icon--gal { background: linear-gradient(145deg, #D4AF37, #946D14); color: #240404; }
-    .android-app-icon--mus { background: linear-gradient(145deg, #B51B22, #63060A); }
-
-    .android-app-label {
-      font-family: 'Inter', var(--font-sans);
-      font-size: 0.7rem;
-      font-weight: 500;
-      color: rgba(255, 253, 249, 0.9);
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
-    }
-
-    .widget-preview-stage.home-screen-active .android-gesture-bar {
-      position: relative;
-      z-index: 2;
-      display: block;
-      width: 112px;
-      height: 4px;
-      margin: 4px auto 2px;
-      border-radius: 999px;
-      background: rgba(255, 253, 249, 0.56);
-    }
-
-    /* ============================================================
-       EL WIDGET 4x1 COMPACTO REAL (.android-widget-4x1)
-       ============================================================ */
-    .android-widget-4x1 {
-      position: relative;
-      width: 100%;
-      max-width: 460px;
-      min-height: 78px;
-      padding: 11px 12px;
-      border-radius: 24px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      background:
-        linear-gradient(115deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 32%, transparent 52%, rgba(0, 0, 0, 0.16) 100%),
-        linear-gradient(135deg, #8B0000 0%, #6B0407 52%, #4A0204 100%);
-      border: 2px solid var(--gold-classic);
-      box-shadow:
-        0 12px 28px rgba(0, 0, 0, 0.42),
-        inset 0 0 0 1.5px rgba(58, 2, 4, 0.85),
-        inset 0 0 0 2.5px var(--gold-bright),
-        inset 0 10px 18px rgba(252, 232, 166, 0.12);
-      overflow: hidden;
-      text-align: left;
-    }
-
-    /* Ramilletes de pino, acebo y micro-luces en esquinas */
-    .widget-corner-decor {
-      position: absolute;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .widget-corner-decor--tl {
-      top: 0;
-      left: 0;
-      width: 42px;
-      height: 30px;
-    }
-
-    .widget-corner-decor--br {
-      bottom: 0;
-      right: 0;
-      width: 44px;
-      height: 30px;
-    }
-
-    .widget-corner-decor--tr {
-      top: 2px;
-      right: 6px;
-      width: 24px;
-      height: 16px;
-    }
-
-    .widget-corner-decor--bl {
-      bottom: 2px;
-      left: 8px;
-      width: 24px;
-      height: 16px;
-    }
-
-    .widget-microlight {
-      animation: fairy-twinkle var(--twinkle-dur, 2.8s) ease-in-out var(--twinkle-delay, 0s) infinite;
-    }
-
-    .widget-tree-icon {
-      position: relative;
-      z-index: 2;
-      flex: 0 0 auto;
-      font-size: 1.72rem;
-      line-height: 1;
-      filter: drop-shadow(0 0 8px rgba(240, 194, 67, 0.72));
-      user-select: none;
-    }
-
-    .widget-copy {
-      position: relative;
-      z-index: 2;
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 2px;
-    }
-
-    .widget-main-line {
-      margin: 0;
-      font-family: var(--font-sans);
-      font-size: clamp(0.68rem, 1.95vw, 0.78rem);
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      line-height: 1.25;
-      color: var(--gold-champagne);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
-    }
-
-    .widget-main-line .w-accent {
-      color: var(--festive-white);
-      font-weight: 800;
-    }
-
-    .widget-sub-line {
-      margin: 0;
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: #F6E6BF;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .widget-fireworks-btn {
-      position: relative;
-      z-index: 2;
-      flex: 0 0 auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      min-height: 36px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1.5px solid var(--gold-champagne);
-      background: linear-gradient(145deg, var(--gold-bright) 0%, var(--gold-classic) 100%);
-      color: var(--crimson-velvet);
-      font-family: var(--font-sans);
-      font-size: 0.71rem;
-      font-weight: 800;
-      white-space: nowrap;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-
-    .widget-fireworks-btn:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-      box-shadow: 0 6px 14px rgba(240, 194, 67, 0.36);
-    }
-
-    .widget-fireworks-btn:active {
-      transform: scale(0.97);
-    }
-
-    @media (max-width: 375px) {
-      .android-widget-4x1 {
-        padding: 10px 11px;
-        gap: 8px;
-      }
-
-      .widget-tree-icon {
-        font-size: 1.48rem;
-      }
-
-      .widget-main-line {
-        font-size: 0.69rem;
-      }
-
-      .widget-fireworks-btn {
-        padding: 7px 9px;
-      }
-
-      .widget-btn-text {
-        display: none;
-      }
-    }
-
     /* Footer sutil */
     .site-footer {
       position: relative;
@@ -1052,7 +521,7 @@
       width: 100%;
       max-width: 920px;
       margin: 0 auto;
-      padding: 0 16px 36px;
+      padding: 0 16px 32px;
       text-align: center;
       font-size: 0.88rem;
       color: var(--parchment-warm);
@@ -1078,22 +547,13 @@
     body.animations-paused .snow-layer span,
     body.animations-paused .sparkles-layer span,
     body.animations-paused .fairy-light,
-    body.animations-paused .ornament,
-    body.animations-paused .widget-microlight {
+    body.animations-paused .ornament {
       animation-play-state: paused !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
-      }
-
-      .btn,
-      .btn::before,
-      .widget-fireworks-btn,
-      .widget-toggle-btn,
-      .android-phone-frame {
-        transition-duration: 0.01ms !important;
       }
     }
   </style>
@@ -1391,7 +851,7 @@
   </header>
 
   <main class="page-shell">
-    <!-- SECCIÓN 1: Tarjeta de Pergamino Tradicional & Cálida -->
+    <!-- Tarjeta de Pergamino Tradicional & Cálida -->
     <section class="parchment-card" aria-labelledby="main-title">
       <!-- 4 Esquinas ornamentadas con filigranas doradas -->
       <svg class="filigree-corner filigree-corner--tl" viewBox="0 0 64 64" aria-hidden="true">
@@ -1459,148 +919,6 @@
           <h2 class="celebration-title">¡Feliz Navidad 2026!</h2>
           <p class="celebration-copy">Que esta Navidad ilumine tu hogar con paz, unión y momentos inolvidables junto a quienes más querés.</p>
         </div>
-
-        <div class="actions-row">
-          <button id="btn-fireworks" type="button" class="btn btn-primary">
-            ¡Lanzar fuegos artificiales! 🎆
-          </button>
-          <button id="btn-toggle-anim" type="button" class="btn btn-secondary" aria-pressed="false">
-            Pausar animaciones
-          </button>
-        </div>
-
-        <p class="sky-hint">Tocá el cielo para lanzar más fuegos artificiales</p>
-      </div>
-    </section>
-
-    <!-- SECCIÓN 2: WIDGET ANDROID (Versión 4: Compacto 4x1) -->
-    <section class="widget-showcase" aria-labelledby="widget-showcase-title">
-      <div class="widget-showcase-header">
-        <h2 id="widget-showcase-title" class="widget-showcase-title">Widget Android • Versión 4 Compacto 4x1</h2>
-
-        <div class="widget-toggle" role="group" aria-label="Modo de visualización del widget Android">
-          <button id="btn-view-isolated" type="button" class="widget-toggle-btn" aria-pressed="false">
-            Vista aislada
-          </button>
-          <button id="btn-view-homescreen" type="button" class="widget-toggle-btn" aria-pressed="true">
-            Vista previa en Pantalla de Inicio Android
-          </button>
-        </div>
-      </div>
-
-      <div id="widget-preview-stage" class="widget-preview-stage home-screen-active">
-        <div class="android-phone-frame">
-          <!-- Barra de estado Android -->
-          <div class="android-status-bar" aria-hidden="true">
-            <span id="android-status-time">12:00</span>
-            <span class="android-camera-punch"></span>
-            <span class="android-status-icons">
-              <span>5G</span>
-              <!-- Wi-Fi -->
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 18.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm-4.95-2.83a7 7 0 0 1 9.9 0l-1.42 1.42a5 5 0 0 0-7.06 0l-1.42-1.42zm-3.54-3.53a12 12 0 0 1 16.98 0l-1.42 1.41a10 10 0 0 0-14.14 0l-1.42-1.41zM1.1 8.61a16.97 16.97 0 0 1 21.8 0l-1.42 1.41a14.97 14.97 0 0 0-18.96 0L1.1 8.61z" />
-              </svg>
-              <!-- Batería -->
-              <svg width="16" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <rect x="2" y="7" width="18" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
-                <rect x="4" y="9" width="13" height="6" rx="1" />
-                <rect x="21" y="10" width="2" height="4" rx="0.5" />
-              </svg>
-            </span>
-          </div>
-
-          <!-- Reloj minimalista estilo Android -->
-          <div class="android-home-clock" aria-hidden="true">
-            <span id="android-hero-time" class="android-hero-time">12:00</span>
-            <span id="android-hero-date" class="android-hero-date">dom, 13 de dic</span>
-          </div>
-
-          <!-- Slot 4x1 que aloja el MISMO Widget real interactivo en vivo -->
-          <div class="android-widget-slot">
-            <article id="android-widget" class="android-widget-4x1" aria-label="Widget compacto 4x1 Cuenta Regresiva para Navidad">
-              <!-- Ramilletes de pino, acebo y micro-luces en esquinas -->
-              <svg class="widget-corner-decor widget-corner-decor--tl" viewBox="0 0 44 32" aria-hidden="true">
-                <path d="M0,0 L28,0 C20,10 10,16 0,20 Z" fill="#133B1E" />
-                <path d="M2,2 C10,12 20,14 28,6 C19,4 11,1 2,2 Z" fill="#2E7D42" />
-                <circle cx="9" cy="9" r="2.6" fill="#D91620" />
-                <circle cx="14" cy="7" r="2.4" fill="#B50A12" />
-                <circle class="widget-microlight" style="--twinkle-dur: 2.6s; --twinkle-delay: 0s;" cx="22" cy="6" r="2" fill="#FFF6C8" />
-              </svg>
-              <svg class="widget-corner-decor widget-corner-decor--tr" viewBox="0 0 26 18" aria-hidden="true">
-                <circle class="widget-microlight" style="--twinkle-dur: 3.1s; --twinkle-delay: -0.8s;" cx="8" cy="6" r="1.8" fill="#FCE8A6" />
-                <circle class="widget-microlight" style="--twinkle-dur: 2.7s; --twinkle-delay: -1.5s;" cx="19" cy="9" r="2" fill="#FFF6C8" />
-              </svg>
-              <svg class="widget-corner-decor widget-corner-decor--bl" viewBox="0 0 26 18" aria-hidden="true">
-                <circle class="widget-microlight" style="--twinkle-dur: 3.3s; --twinkle-delay: -0.4s;" cx="7" cy="11" r="1.8" fill="#FCE8A6" />
-                <circle class="widget-microlight" style="--twinkle-dur: 2.9s; --twinkle-delay: -1.2s;" cx="18" cy="13" r="1.7" fill="#FFF6C8" />
-              </svg>
-              <svg class="widget-corner-decor widget-corner-decor--br" viewBox="0 0 44 32" aria-hidden="true">
-                <path d="M44,32 L16,32 C24,22 34,16 44,12 Z" fill="#133B1E" />
-                <path d="M42,30 C34,20 24,18 16,26 C25,28 33,31 42,30 Z" fill="#2E7D42" />
-                <circle cx="35" cy="23" r="2.6" fill="#D91620" />
-                <circle cx="30" cy="25" r="2.4" fill="#B50A12" />
-                <circle class="widget-microlight" style="--twinkle-dur: 2.8s; --twinkle-delay: -1.0s;" cx="21" cy="26" r="2" fill="#FFF6C8" />
-              </svg>
-
-              <span class="widget-tree-icon" aria-hidden="true">🎄</span>
-
-              <div class="widget-copy">
-                <p id="widget-main-line" class="widget-main-line">
-                  Navidad 2026 • <span id="w-days" class="w-accent">00</span> <span id="w-days-word">DÍAS</span> • <span id="w-hms" class="w-accent">00h 00m 00s</span>
-                </p>
-                <p id="widget-sub-line" class="widget-sub-line">¡Ya casi es Navidad!</p>
-              </div>
-
-              <button id="widget-fireworks-btn" type="button" class="widget-fireworks-btn" aria-label="Lanzar fuegos artificiales desde el widget">
-                <span aria-hidden="true">🎆</span>
-                <span class="widget-btn-text">Lanzar fuegos</span>
-              </button>
-            </article>
-          </div>
-
-          <!-- Fila de 4 iconos ficticios Android -->
-          <div class="android-app-dock" aria-hidden="true">
-            <div class="android-app-item">
-              <span class="android-app-icon android-app-icon--msg">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                </svg>
-              </span>
-              <span class="android-app-label">Mensajes</span>
-            </div>
-            <div class="android-app-item">
-              <span class="android-app-icon android-app-icon--cam">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                  <circle cx="12" cy="13" r="4" />
-                </svg>
-              </span>
-              <span class="android-app-label">Cámara</span>
-            </div>
-            <div class="android-app-item">
-              <span class="android-app-icon android-app-icon--gal">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="2" />
-                  <circle cx="8.5" cy="8.5" r="1.5" />
-                  <polyline points="21 15 16 10 5 21" />
-                </svg>
-              </span>
-              <span class="android-app-label">Galería</span>
-            </div>
-            <div class="android-app-item">
-              <span class="android-app-icon android-app-icon--mus">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 18V5l12-2v13" />
-                  <circle cx="6" cy="18" r="3" />
-                  <circle cx="18" cy="16" r="3" />
-                </svg>
-              </span>
-              <span class="android-app-label">Música</span>
-            </div>
-          </div>
-
-          <div class="android-gesture-bar" aria-hidden="true"></div>
-        </div>
       </div>
     </section>
   </main>
@@ -1635,13 +953,15 @@
       const countdownGridEl = document.getElementById('countdown-grid');
       const celebrationBannerEl = document.getElementById('celebration-banner');
 
-      const widgetMainLineEl = document.getElementById('widget-main-line');
-      const widgetSubLineEl = document.getElementById('widget-sub-line');
-
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
       let celebrationTriggered = false;
 
       function pad2(n) {
         return String(n).padStart(2, '0');
+      }
+
+      function isChristmasDay2026(date = new Date()) {
+        return date.getFullYear() === 2026 && date.getMonth() === 11 && date.getDate() === 25;
       }
 
       function updateCountdown() {
@@ -1653,12 +973,9 @@
           celebrationBannerEl.hidden = false;
           subtitleEl.textContent = '¡Llegó el 25 de diciembre de 2026!';
 
-          widgetMainLineEl.textContent = 'Navidad 2026 • ¡Hoy es Navidad!';
-          widgetSubLineEl.textContent = '¡Feliz Navidad a todos!';
-
           if (!celebrationTriggered) {
             celebrationTriggered = true;
-            if (!document.body.classList.contains('animations-paused')) {
+            if (!reducedMotionQuery.matches && !document.hidden) {
               lanzarFuegosArtificiales();
             }
           }
@@ -1680,40 +997,10 @@
         cdHoursLabelEl.textContent = hours === 1 ? 'HORA' : 'HORAS';
         cdMinutesLabelEl.textContent = minutes === 1 ? 'MINUTO' : 'MINUTOS';
         cdSecondsLabelEl.textContent = seconds === 1 ? 'SEGUNDO' : 'SEGUNDOS';
-
-        const wDaysEl = document.getElementById('w-days');
-        const wDaysWordEl = document.getElementById('w-days-word');
-        const wHmsEl = document.getElementById('w-hms');
-
-        if (wDaysEl && wDaysWordEl && wHmsEl) {
-          wDaysEl.textContent = String(days);
-          wDaysWordEl.textContent = days === 1 ? 'DÍA' : 'DÍAS';
-          wHmsEl.textContent = `${pad2(hours)}h ${pad2(minutes)}m ${pad2(seconds)}s`;
-        }
       }
 
       // ================================================================
-      // 2. RELOJ EN VIVO DEL MOCKUP ANDROID
-      // ================================================================
-      const statusTimeEl = document.getElementById('android-status-time');
-      const heroTimeEl = document.getElementById('android-hero-time');
-      const heroDateEl = document.getElementById('android-hero-date');
-      const dateFormatter = new Intl.DateTimeFormat('es-ES', {
-        weekday: 'short',
-        day: 'numeric',
-        month: 'short'
-      });
-
-      function updateAndroidClock() {
-        const now = new Date();
-        const hhmm = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
-        statusTimeEl.textContent = hhmm;
-        heroTimeEl.textContent = hhmm;
-        heroDateEl.textContent = dateFormatter.format(now);
-      }
-
-      // ================================================================
-      // 3. MOTOR DE FUEGOS ARTIFICIALES POR ENCIMA DE TODO (z-index: 9999)
+      // 2. MOTOR DE FUEGOS ARTIFICIALES POR ENCIMA DE TODO (z-index: 9999)
       // ================================================================
       const canvas = document.getElementById('fireworks-canvas');
       const ctx = canvas.getContext('2d');
@@ -1963,50 +1250,70 @@
       window.lanzarFuegosArtificiales = lanzarFuegosArtificiales;
 
       // ================================================================
-      // 4. CONTROLES INTERACTIVOS Y ACCESIBILIDAD
+      // 3. LANZAMIENTOS AUTOMÁTICOS SUTILES E INTERACCIÓN EN EL CIELO
       // ================================================================
-      const btnFireworks = document.getElementById('btn-fireworks');
-      const btnToggleAnim = document.getElementById('btn-toggle-anim');
-      const btnWidgetFireworks = document.getElementById('widget-fireworks-btn');
-      const androidWidgetEl = document.getElementById('android-widget');
+      let autoFireworkIntervalId = null;
+      let currentIntervalMs = null;
 
-      const btnViewIsolated = document.getElementById('btn-view-isolated');
-      const btnViewHomescreen = document.getElementById('btn-view-homescreen');
-      const previewStageEl = document.getElementById('widget-preview-stage');
-
-      function setAnimationsPaused(paused) {
-        document.body.classList.toggle('animations-paused', paused);
-        btnToggleAnim.setAttribute('aria-pressed', String(paused));
-        btnToggleAnim.textContent = paused ? 'Reanudar animaciones' : 'Pausar animaciones';
+      function launchRandomSkyRocket() {
+        const tx = randomRange(viewportWidth * 0.14, viewportWidth * 0.86);
+        const ty = randomRange(viewportHeight * 0.14, viewportHeight * 0.44);
+        spawnRocket(tx, ty);
+        ensureLoopRunning();
       }
 
-      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-      if (reducedMotionQuery.matches) {
-        setAnimationsPaused(true);
+      function stopAutoFireworks() {
+        if (autoFireworkIntervalId !== null) {
+          window.clearInterval(autoFireworkIntervalId);
+          autoFireworkIntervalId = null;
+          currentIntervalMs = null;
+        }
       }
 
-      btnToggleAnim.addEventListener('click', () => {
-        const isCurrentlyPaused = document.body.classList.contains('animations-paused');
-        setAnimationsPaused(!isCurrentlyPaused);
-      });
+      function syncAutoFireworks() {
+        if (reducedMotionQuery.matches || document.hidden) {
+          stopAutoFireworks();
+          return;
+        }
 
-      btnFireworks.addEventListener('click', () => {
-        lanzarFuegosArtificiales();
-      });
+        const desiredMs = isChristmasDay2026() ? 1200 : 2800;
+        if (autoFireworkIntervalId !== null && currentIntervalMs === desiredMs) {
+          return;
+        }
 
-      btnWidgetFireworks.addEventListener('click', () => {
-        // Estallido festivo arriba + retroalimentación inmediata junto al widget
-        const rect = androidWidgetEl.getBoundingClientRect();
-        const nearX = rect.left + rect.width * 0.5;
-        const nearY = Math.max(80, rect.top - 22);
-        lanzarFuegosArtificiales(nearX, nearY);
+        stopAutoFireworks();
+        currentIntervalMs = desiredMs;
+        autoFireworkIntervalId = window.setInterval(() => {
+          if (!document.hidden && !reducedMotionQuery.matches) {
+            launchRandomSkyRocket();
+          }
+        }, desiredMs);
+      }
 
+      function applyMotionPreference() {
+        const reduce = reducedMotionQuery.matches;
+        document.body.classList.toggle('animations-paused', reduce);
+        syncAutoFireworks();
+      }
+
+      applyMotionPreference();
+
+      if (typeof reducedMotionQuery.addEventListener === 'function') {
+        reducedMotionQuery.addEventListener('change', applyMotionPreference);
+      }
+
+      if (!reducedMotionQuery.matches) {
         window.setTimeout(() => {
-          lanzarFuegosArtificiales(
-            randomRange(viewportWidth * 0.2, viewportWidth * 0.8),
-            randomRange(viewportHeight * 0.14, viewportHeight * 0.34)
-          );
-        }, 160);
+          if (!document.hidden && !reducedMotionQuery.matches) {
+            spawnRocket(randomRange(viewportWidth * 0.18, viewportWidth * 0.42), randomRange(viewportHeight * 0.15, viewportHeight * 0.36));
+            spawnRocket(randomRange(viewportWidth * 0.58, viewportWidth * 0.82), randomRange(viewportHeight * 0.15, viewportHeight * 0.36));
+            ensureLoopRunning();
+          }
+        }, 550);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        syncAutoFireworks();
       });
 
       // Click / tap en el cielo para lanzar fuego artificial en esas coordenadas
@@ -2015,36 +1322,25 @@
         const target = event.target;
         if (!(target instanceof Element)) return;
 
-        // No disparar si se tocó un botón, enlace, la tarjeta de pergamino, el widget o el toggle
-        if (target.closest('button, a, .parchment-card, .android-widget-4x1, .widget-toggle, .site-footer')) {
+        // No disparar si se tocó la tarjeta de pergamino, enlaces o el footer
+        if (target.closest('button, a, .parchment-card, .site-footer')) {
           return;
         }
 
         lanzarFuegosArtificiales(event.clientX, event.clientY);
       });
 
-      // Toggle de vista del Widget Android 4x1
-      function setWidgetPreviewMode(isHomeScreen) {
-        previewStageEl.classList.toggle('home-screen-active', isHomeScreen);
-        btnViewHomescreen.setAttribute('aria-pressed', String(isHomeScreen));
-        btnViewIsolated.setAttribute('aria-pressed', String(!isHomeScreen));
-      }
-
-      btnViewIsolated.addEventListener('click', () => setWidgetPreviewMode(false));
-      btnViewHomescreen.addEventListener('click', () => setWidgetPreviewMode(true));
-
       // ================================================================
-      // 5. INICIALIZACIÓN Y SERVICE WORKER (PWA)
+      // 4. INICIALIZACIÓN Y SERVICE WORKER (PWA)
       // ================================================================
       resizeCanvas();
       window.addEventListener('resize', resizeCanvas, { passive: true });
 
       updateCountdown();
-      updateAndroidClock();
 
       window.setInterval(() => {
         updateCountdown();
-        updateAndroidClock();
+        syncAutoFireworks();
       }, 1000);
 
       if ('serviceWorker' in navigator) {
