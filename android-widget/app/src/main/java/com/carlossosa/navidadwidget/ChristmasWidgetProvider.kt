@@ -77,11 +77,16 @@ class ChristmasWidgetProvider : AppWidgetProvider() {
         ) {
             val views = RemoteViews(context.packageName, R.layout.widget_christmas_4x1)
 
+            views.setTextViewText(
+                R.id.widget_title,
+                "🎄 Navidad ${state.targetYear}"
+            )
+
             if (!state.isChristmasDay) {
                 val dayLabel = if (state.days == 1L) "DÍA" else "DÍAS"
                 views.setTextViewText(
-                    R.id.widget_prefix,
-                    "Navidad ${state.targetYear} • ${state.days} $dayLabel • "
+                    R.id.widget_days,
+                    "${state.days} $dayLabel • "
                 )
                 views.setViewVisibility(R.id.widget_chronometer, View.VISIBLE)
                 views.setChronometerCountDown(R.id.widget_chronometer, true)
@@ -91,7 +96,6 @@ class ChristmasWidgetProvider : AppWidgetProvider() {
                     "%s",
                     true
                 )
-                views.setTextViewText(R.id.widget_subtitle, "¡Ya casi es Navidad!")
             } else {
                 views.setChronometer(
                     R.id.widget_chronometer,
@@ -101,10 +105,9 @@ class ChristmasWidgetProvider : AppWidgetProvider() {
                 )
                 views.setViewVisibility(R.id.widget_chronometer, View.GONE)
                 views.setTextViewText(
-                    R.id.widget_prefix,
-                    "Navidad ${state.targetYear} • ¡Hoy es Navidad!"
+                    R.id.widget_days,
+                    "¡Feliz Navidad!"
                 )
-                views.setTextViewText(R.id.widget_subtitle, "¡Feliz Navidad a todos!")
             }
 
             val openAppIntent = Intent(context, MainActivity::class.java).apply {
