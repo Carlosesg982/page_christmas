@@ -496,6 +496,9 @@
       color: var(--festive-white);
     }
 
+    #countdown-header[hidden],
+    .season-badge[hidden],
+    .ornamental-divider[hidden],
     .countdown-grid[hidden],
     .celebration-banner[hidden] {
       display: none;
@@ -1537,7 +1540,7 @@
 
   <main class="page-shell">
     <!-- SECCIÓN 1: Tarjeta de Pergamino Tradicional & Cálida -->
-    <section class="parchment-card" aria-labelledby="main-title">
+    <section id="parchment-card" class="parchment-card" aria-labelledby="main-title">
       <!-- 4 Esquinas ornamentadas con filigranas doradas -->
       <svg class="filigree-corner filigree-corner--tl" viewBox="0 0 64 64" aria-hidden="true">
         <path d="M8,54 C8,30 14,16 32,12 C22,18 20,26 24,32 C28,38 38,34 34,25 C31,19 23,20 22,25 M12,12 L48,12 C34,12 24,8 20,4 M12,12 L12,48 C12,34 8,24 4,20" fill="none" stroke="#C89B2B" stroke-width="2.2" stroke-linecap="round" />
@@ -1565,19 +1568,21 @@
       </svg>
 
       <div class="parchment-inner">
-        <p class="season-badge">
-          <span aria-hidden="true">🛠️</span>
-          <span id="season-badge-text">Modo Dev · Rumbo a Navidad 2026</span>
-          <span aria-hidden="true">✨</span>
-        </p>
+        <div id="countdown-header">
+          <p class="season-badge">
+            <span aria-hidden="true">🛠️</span>
+            <span id="season-badge-text">Modo Dev · Rumbo a Navidad 2026</span>
+            <span aria-hidden="true">✨</span>
+          </p>
 
-        <h1 id="main-title" class="parchment-title">Cuenta Regresiva para Navidad</h1>
-        <p id="countdown-subtitle" class="parchment-subtitle">Falta poco para el 25 de diciembre de 2026</p>
+          <h1 id="main-title" class="parchment-title">Cuenta Regresiva para Navidad</h1>
+          <p id="countdown-subtitle" class="parchment-subtitle">Falta poco para el 25 de diciembre de 2026</p>
 
-        <div class="ornamental-divider" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2l2.35 6.95L21 12l-6.65 3.05L12 22l-2.35-6.95L3 12l6.65-3.05L12 2z" />
-          </svg>
+          <div class="ornamental-divider" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.35 6.95L21 12l-6.65 3.05L12 22l-2.35-6.95L3 12l6.65-3.05L12 2z" />
+            </svg>
+          </div>
         </div>
 
         <div id="countdown-grid" class="countdown-grid" role="group" aria-label="Tiempo restante para Navidad 2026">
@@ -1617,7 +1622,7 @@
           </button>
         </div>
 
-        <p class="sky-hint">Tocá el cielo para lanzar más fuegos artificiales</p>
+        <p class="sky-hint">Tocá el cielo o la tarjeta para lanzar más fuegos artificiales</p>
       </div>
     </section>
 
@@ -1813,6 +1818,8 @@
       const cdMinutesLabelEl = document.getElementById('cd-minutes-label');
       const cdSecondsLabelEl = document.getElementById('cd-seconds-label');
 
+      const parchmentCardEl = document.getElementById('parchment-card');
+      const countdownHeaderEl = document.getElementById('countdown-header');
       const seasonBadgeTextEl = document.getElementById('season-badge-text');
       const subtitleEl = document.getElementById('countdown-subtitle');
       const countdownGridEl = document.getElementById('countdown-grid');
@@ -1844,8 +1851,10 @@
         celebrationTitleEl.textContent = `¡Feliz Navidad ${displayYear}!`;
 
         if (showCelebration) {
+          countdownHeaderEl.hidden = true;
           countdownGridEl.hidden = true;
           celebrationBannerEl.hidden = false;
+          parchmentCardEl.setAttribute('aria-labelledby', 'celebration-title');
           seasonBadgeTextEl.textContent = `Modo Dev · ¡Navidad ${displayYear}!`;
           subtitleEl.textContent = `¡Llegó el 25 de diciembre de ${displayYear}!`;
 
@@ -1863,8 +1872,10 @@
           return;
         }
 
+        countdownHeaderEl.hidden = false;
         countdownGridEl.hidden = false;
         celebrationBannerEl.hidden = true;
+        parchmentCardEl.setAttribute('aria-labelledby', 'main-title');
         celebrationTriggered = false;
         seasonBadgeTextEl.textContent = `Modo Dev · Rumbo a Navidad ${displayYear}`;
         subtitleEl.textContent = `Falta poco para el 25 de diciembre de ${displayYear}`;
@@ -2256,14 +2267,14 @@
         }, 160);
       });
 
-      // Click / tap en el cielo para lanzar fuego artificial en esas coordenadas
+      // Click / tap en el cielo o la tarjeta para lanzar fuego artificial en esas coordenadas
       document.addEventListener('pointerdown', (event) => {
         if (event.pointerType === 'mouse' && event.button !== 0) return;
         const target = event.target;
         if (!(target instanceof Element)) return;
 
-        // No disparar si se tocó un botón, enlace, la tarjeta de pergamino, descarga/guía, el widget o el toggle
-        if (target.closest('button, a, details, summary, .apk-download-box, .parchment-card, .android-widget-4x1, .widget-toggle, .site-footer')) {
+        // No disparar si se tocó un botón, enlace, descarga/guía, el widget, el toggle o el footer
+        if (target.closest('button, a, details, summary, .apk-download-box, .android-widget-4x1, .widget-toggle, .site-footer')) {
           return;
         }
 

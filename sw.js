@@ -1,4 +1,4 @@
-const CACHE_NAME = 'navidad-pwa-v5';
+const CACHE_NAME = 'navidad-pwa-v6';
 
 const PRECACHE_ASSETS = [
   './',

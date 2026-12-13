@@ -53,6 +53,7 @@ function createHtmlTestHarness(html, { initialDate, reducedMotion = false, inner
     constructor(id = null, tagName = 'DIV') {
       this.id = id;
       this.tagName = tagName;
+      this.parentElement = null;
       this.hidden = false;
       this.textContent = '';
       this._attrs = new Map();
@@ -107,7 +108,32 @@ function createHtmlTestHarness(html, { initialDate, reducedMotion = false, inner
       this.dispatchEvent({ type: 'click', target: this });
     }
 
-    closest() {
+    matchesSelector(sel) {
+      const trimmed = sel.trim();
+      if (!trimmed) return false;
+      if (trimmed.startsWith('.')) {
+        return this._classes.has(trimmed.slice(1));
+      }
+      if (trimmed.startsWith('#')) {
+        return this.id === trimmed.slice(1);
+      }
+      return this.tagName.toLowerCase() === trimmed.toLowerCase();
+    }
+
+    closest(selectorList) {
+      const selectors = String(selectorList)
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      let curr = this;
+      while (curr) {
+        for (const sel of selectors) {
+          if (curr.matchesSelector(sel)) {
+            return curr;
+          }
+        }
+        curr = curr.parentElement;
+      }
       return null;
     }
 
@@ -120,7 +146,8 @@ function createHtmlTestHarness(html, { initialDate, reducedMotion = false, inner
     clearRect: 0,
     stroke: 0,
     arc: 0,
-    fill: 0
+    fill: 0,
+    lastGradientCoords: null
   };
 
   const mockCtx = {
@@ -150,7 +177,8 @@ function createHtmlTestHarness(html, { initialDate, reducedMotion = false, inner
     fill() {
       canvasCalls.fill += 1;
     },
-    createRadialGradient() {
+    createRadialGradient(x0, y0) {
+      canvasCalls.lastGradientCoords = { x0, y0 };
       return { addColorStop() {} };
     }
   };
@@ -282,11 +310,38 @@ function createHtmlTestHarness(html, { initialDate, reducedMotion = false, inner
         }
       }
     },
+    stepRaf() {
+      const pending = [...rafs.entries()];
+      for (const [id, fn] of pending) {
+        if (rafs.has(id)) {
+          rafs.delete(id);
+          fn(currentTimeMs);
+        }
+      }
+    },
     setReducedMotion(val) {
       mediaQueryObj.matches = val;
       for (const fn of mediaListeners) {
         fn({ matches: val });
       }
+    },
+    createNode({ id = null, tagName = 'DIV', classes = [], parent = null } = {}) {
+      const el = new MockElement(id, tagName);
+      if (classes.length > 0) {
+        el.classList.add(...classes);
+      }
+      el.parentElement = parent;
+      return el;
+    },
+    dispatchPointerDown(targetEl, { x = 300, y = 200, pointerType = 'mouse', button = 0 } = {}) {
+      document.dispatchEvent({
+        type: 'pointerdown',
+        pointerType,
+        button,
+        clientX: x,
+        clientY: y,
+        target: targetEl
+      });
     },
     dispatchSkyPointerDown(x = 300, y = 200) {
       const skyEl = new MockElement('sky', 'MAIN');
@@ -415,8 +470,19 @@ test('4. FIREWORK_BURST_CONFIG y getResponsiveBurstScale cumplen las cotas confi
 // ============================================================================
 // 5. Integración sobre index.html (node:fs + node:vm)
 // ============================================================================
-test('5a. index.html incluye la regla CSS .countdown-grid[hidden] con display: none', () => {
-  assert.match(indexHtml, /\.countdown-grid\[hidden\][^{]*\{[^}]*display:\s*none\s*;/);
+test('5a. index.html incluye reglas CSS [hidden], #countdown-header envolviendo la cabecera y #parchment-card accesible', () => {
+  assert.match(
+    indexHtml,
+    /#countdown-header\[hidden\],\s*\.season-badge\[hidden\],\s*\.ornamental-divider\[hidden\],\s*\.countdown-grid\[hidden\],\s*\.celebration-banner\[hidden\]\s*\{[^}]*display:\s*none\s*;/
+  );
+  assert.match(
+    indexHtml,
+    /<section\s+id="parchment-card"[^>]*aria-labelledby="main-title"[^>]*>/
+  );
+  assert.match(
+    indexHtml,
+    /<div id="countdown-header">[\s\S]*?class="season-badge"[\s\S]*?id="main-title"[\s\S]*?id="countdown-subtitle"[\s\S]*?class="ornamental-divider"[\s\S]*?<\/div>\s*<div id="countdown-grid"/
+  );
 });
 
 test('5b. index.html bloquea fuegos fuera del 25 dic, los activa el 25 y los apaga el 26 rumbo a 2027', () => {
@@ -425,8 +491,10 @@ test('5b. index.html bloquea fuegos fuera del 25 dic, los activa el 25 y los apa
   });
 
   // Estado inicial el 13/12/2026
+  assert.equal(h.getEl('countdown-header').hidden, false);
   assert.equal(h.getEl('celebration-banner').hidden, true);
   assert.equal(h.getEl('countdown-grid').hidden, false);
+  assert.equal(h.getEl('parchment-card').getAttribute('aria-labelledby'), 'main-title');
   assert.equal(h.timeouts.size, 0, 'No debe lanzar salva inicial fuera del 25 dic');
 
   const autoIntervalsBefore = [...h.intervals.values()].filter((i) => i.delay === 1200);
@@ -440,9 +508,11 @@ test('5b. index.html bloquea fuegos fuera del 25 dic, los activa el 25 y los apa
   h.setNow(new Date(2026, 11, 24, 23, 59, 59, 0));
   h.tick1s();
 
+  assert.equal(h.getEl('countdown-header').hidden, true);
   assert.equal(h.getEl('celebration-banner').hidden, false);
   assert.equal(h.getEl('celebration-title').textContent, '¡Feliz Navidad 2026!');
   assert.equal(h.getEl('countdown-grid').hidden, true);
+  assert.equal(h.getEl('parchment-card').getAttribute('aria-labelledby'), 'celebration-title');
   assert.equal(h.timeouts.size, 4, 'Debe disparar salva inicial de 4 fuegos al llegar el 25 dic');
 
   const autoIntervalsDec25 = [...h.intervals.values()].filter((i) => i.delay === 1200);
@@ -461,8 +531,10 @@ test('5b. index.html bloquea fuegos fuera del 25 dic, los activa el 25 y los apa
   const clearRectBefore = h.canvasCalls.clearRect;
   h.tick1s();
 
+  assert.equal(h.getEl('countdown-header').hidden, false);
   assert.equal(h.getEl('celebration-banner').hidden, true);
   assert.equal(h.getEl('countdown-grid').hidden, false);
+  assert.equal(h.getEl('parchment-card').getAttribute('aria-labelledby'), 'main-title');
   assert.equal(h.getEl('season-badge-text').textContent, 'Rumbo a Navidad 2027');
   assert.equal(h.getEl('countdown-subtitle').textContent, 'Falta poco para el 25 de diciembre de 2027');
 
@@ -493,11 +565,69 @@ test('5c. index.html no lanza fuegos artificiales el 25 dic si prefers-reduced-m
   assert.equal(h.getTotalRafScheduled(), 0, 'pointerdown no debe lanzar fuegos con reduced-motion activo');
 });
 
+test('5d. index.html permite clic/tap sobre .parchment-card y #celebration-banner el 25 dic respetando exclusiones y bloqueándolo el 13 dic', () => {
+  // 2026-12-13: bloqueado incluso sobre .parchment-card y #celebration-banner
+  const h13 = createHtmlTestHarness(indexHtml, {
+    initialDate: new Date(2026, 11, 13, 15, 0, 0, 0)
+  });
+  const card13 = h13.createNode({ id: 'parchment-card', tagName: 'SECTION', classes: ['parchment-card'] });
+  const banner13 = h13.createNode({ id: 'celebration-banner', tagName: 'DIV', classes: ['celebration-banner'], parent: card13 });
+  h13.dispatchPointerDown(card13, { x: 412, y: 318 });
+  h13.dispatchPointerDown(banner13, { x: 412, y: 318 });
+  assert.equal(h13.getTotalRafScheduled(), 0, 'pointerdown sobre tarjeta/banner no debe agendar rAF el 13 dic');
+
+  // 2026-12-25: antes de flushTimeouts(), getTotalRafScheduled() === 0
+  const h25 = createHtmlTestHarness(indexHtml, {
+    initialDate: new Date(2026, 11, 25, 12, 0, 0, 0)
+  });
+  assert.equal(h25.getTotalRafScheduled(), 0);
+
+  const card25 = h25.createNode({ id: 'parchment-card', tagName: 'SECTION', classes: ['parchment-card'] });
+  const banner25 = h25.createNode({ id: 'celebration-banner', tagName: 'DIV', classes: ['celebration-banner'], parent: card25 });
+  const apkBox25 = h25.createNode({ tagName: 'DIV', classes: ['apk-download-box'], parent: card25 });
+  const excludedTargets = [
+    h25.createNode({ tagName: 'BUTTON', parent: card25 }),
+    h25.createNode({ tagName: 'A', parent: card25 }),
+    h25.createNode({ tagName: 'SUMMARY', parent: card25 }),
+    h25.createNode({ tagName: 'SPAN', parent: apkBox25 }),
+    h25.createNode({ tagName: 'FOOTER', classes: ['site-footer'] })
+  ];
+  for (const el of excludedTargets) {
+    h25.dispatchPointerDown(el, { x: 412, y: 318 });
+  }
+  assert.equal(h25.getTotalRafScheduled(), 0, 'Exclusiones interactivas/footer no deben agendar rAF');
+
+  h25.dispatchPointerDown(card25, { x: 412, y: 318 });
+  assert.equal(h25.getTotalRafScheduled(), 1, 'pointerdown sobre .parchment-card debe agendar rAF el 25 dic');
+  h25.stepRaf();
+  assert.deepEqual(h25.canvasCalls.lastGradientCoords, { x0: 412, y0: 318 });
+
+  h25.canvasCalls.lastGradientCoords = null;
+  h25.dispatchPointerDown(banner25, { x: 412, y: 318 });
+  h25.stepRaf();
+  assert.deepEqual(h25.canvasCalls.lastGradientCoords, { x0: 412, y0: 318 });
+});
+
 // ============================================================================
 // 6. Integración sobre dev.html (node:fs + node:vm)
 // ============================================================================
-test('6a. dev.html incluye la regla CSS .countdown-grid[hidden] con display: none', () => {
-  assert.match(devHtml, /\.countdown-grid\[hidden\][^{]*\{[^}]*display:\s*none\s*;/);
+test('6a. dev.html incluye reglas CSS [hidden], #countdown-header (Modo Dev), #parchment-card accesible y .sky-hint actualizado', () => {
+  assert.match(
+    devHtml,
+    /#countdown-header\[hidden\],\s*\.season-badge\[hidden\],\s*\.ornamental-divider\[hidden\],\s*\.countdown-grid\[hidden\],\s*\.celebration-banner\[hidden\]\s*\{[^}]*display:\s*none\s*;/
+  );
+  assert.match(
+    devHtml,
+    /<section\s+id="parchment-card"[^>]*aria-labelledby="main-title"[^>]*>/
+  );
+  assert.match(
+    devHtml,
+    /<div id="countdown-header">[\s\S]*?class="season-badge"[\s\S]*?Modo Dev[\s\S]*?id="main-title"[\s\S]*?id="countdown-subtitle"[\s\S]*?class="ornamental-divider"[\s\S]*?<\/div>\s*<div id="countdown-grid"/
+  );
+  assert.match(
+    devHtml,
+    /<p class="sky-hint">Tocá el cielo o la tarjeta para lanzar más fuegos artificiales<\/p>/
+  );
 });
 
 test('6b. dev.html toggle Feliz Navidad actualiza banner, countdown, widget 4x1 y fuegos artificiales', () => {
@@ -505,13 +635,18 @@ test('6b. dev.html toggle Feliz Navidad actualiza banner, countdown, widget 4x1 
     initialDate: new Date(2026, 11, 13, 15, 0, 0, 0)
   });
 
+  assert.equal(h.getEl('countdown-header').hidden, false);
+  assert.equal(h.getEl('parchment-card').getAttribute('aria-labelledby'), 'main-title');
+
   const btnToggle = h.getEl('btn-toggle-christmas');
   btnToggle.click();
 
   assert.equal(btnToggle.getAttribute('aria-pressed'), 'true');
+  assert.equal(h.getEl('countdown-header').hidden, true);
   assert.equal(h.getEl('celebration-banner').hidden, false);
   assert.equal(h.getEl('celebration-title').textContent, '¡Feliz Navidad 2026!');
   assert.equal(h.getEl('countdown-grid').hidden, true);
+  assert.equal(h.getEl('parchment-card').getAttribute('aria-labelledby'), 'celebration-title');
   assert.equal(h.getEl('widget-celebration-line').hidden, false);
   assert.equal(h.getEl('widget-countdown-line').hidden, true);
   assert.equal(h.getEl('widget-sub-line').textContent, '¡Feliz Navidad a todos!');
@@ -523,8 +658,10 @@ test('6b. dev.html toggle Feliz Navidad actualiza banner, countdown, widget 4x1 
   // Segundo clic: restaurar cuenta regresiva
   btnToggle.click();
   assert.equal(btnToggle.getAttribute('aria-pressed'), 'false');
+  assert.equal(h.getEl('countdown-header').hidden, false);
   assert.equal(h.getEl('countdown-grid').hidden, false);
   assert.equal(h.getEl('celebration-banner').hidden, true);
+  assert.equal(h.getEl('parchment-card').getAttribute('aria-labelledby'), 'main-title');
   assert.equal(h.getEl('widget-countdown-line').hidden, false);
   assert.equal(h.getEl('widget-celebration-line').hidden, true);
   assert.equal(h.getEl('w-days').textContent, '11');
@@ -563,10 +700,45 @@ test('6c. dev.html con animations-paused muestra UI de Feliz Navidad sin lanzar 
   assert.equal(hClean.getTotalRafScheduled(), 1, 'pointerdown en el cielo debe lanzar fuego artificial el 13/12 en dev.html');
 });
 
+test('6d. dev.html permite clic/tap sobre .parchment-card y #celebration-banner respetando exclusiones', () => {
+  const h = createHtmlTestHarness(devHtml, {
+    initialDate: new Date(2026, 11, 13, 15, 0, 0, 0)
+  });
+  assert.equal(h.getTotalRafScheduled(), 0);
+
+  const cardEl = h.createNode({ id: 'parchment-card', tagName: 'SECTION', classes: ['parchment-card'] });
+  const bannerEl = h.createNode({ id: 'celebration-banner', tagName: 'DIV', classes: ['celebration-banner'], parent: cardEl });
+  const apkBoxEl = h.createNode({ tagName: 'DIV', classes: ['apk-download-box'], parent: cardEl });
+  const widgetEl = h.createNode({ tagName: 'DIV', classes: ['android-widget-4x1'] });
+  const excludedTargets = [
+    h.createNode({ tagName: 'BUTTON', parent: cardEl }),
+    h.createNode({ tagName: 'A', parent: cardEl }),
+    h.createNode({ tagName: 'SUMMARY', parent: cardEl }),
+    h.createNode({ tagName: 'SPAN', parent: apkBoxEl }),
+    h.createNode({ tagName: 'DIV', parent: widgetEl }),
+    h.createNode({ tagName: 'BUTTON', classes: ['widget-toggle'] }),
+    h.createNode({ tagName: 'FOOTER', classes: ['site-footer'] })
+  ];
+  for (const el of excludedTargets) {
+    h.dispatchPointerDown(el, { x: 420, y: 310 });
+  }
+  assert.equal(h.getTotalRafScheduled(), 0, 'Exclusiones en dev.html no deben agendar rAF');
+
+  h.dispatchPointerDown(cardEl, { x: 420, y: 310 });
+  assert.equal(h.getTotalRafScheduled(), 1, 'pointerdown sobre .parchment-card debe agendar rAF en dev.html');
+  h.stepRaf();
+  assert.deepEqual(h.canvasCalls.lastGradientCoords, { x0: 420, y0: 310 });
+
+  h.canvasCalls.lastGradientCoords = null;
+  h.dispatchPointerDown(bannerEl, { x: 420, y: 310 });
+  h.stepRaf();
+  assert.deepEqual(h.canvasCalls.lastGradientCoords, { x0: 420, y0: 310 });
+});
+
 // ============================================================================
 // 7. Validación de sw.js
 // ============================================================================
-test('7. sw.js usa CACHE_NAME navidad-pwa-v5, precachea christmas-core.js y solo cachea ./index.html para / o /index.html', async () => {
+test('7. sw.js usa CACHE_NAME navidad-pwa-v6, precachea christmas-core.js y solo cachea ./index.html para / o /index.html', async () => {
   const listeners = new Map();
   const cachePutCalls = [];
   const addedAssets = [];
@@ -614,7 +786,7 @@ test('7. sw.js usa CACHE_NAME navidad-pwa-v5, precachea christmas-core.js y solo
   const context = vm.createContext(sandbox);
   vm.runInContext(`${swSource}\nthis.__exported = { CACHE_NAME, PRECACHE_ASSETS };`, context);
 
-  assert.equal(context.__exported.CACHE_NAME, 'navidad-pwa-v5');
+  assert.equal(context.__exported.CACHE_NAME, 'navidad-pwa-v6');
   assert.ok(context.__exported.PRECACHE_ASSETS.includes('./christmas-core.js'));
 
   const fetchHandler = listeners.get('fetch');
