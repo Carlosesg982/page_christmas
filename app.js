@@ -487,22 +487,27 @@
   }
 
   function syncFxButton() {
+    if (!els.toggleFxBtn) return;
     els.toggleFxBtn.textContent = userPaused ? 'Reanudar animaciones' : 'Pausar animaciones';
     els.toggleFxBtn.setAttribute('aria-pressed', String(userPaused));
   }
 
-  els.toggleFxBtn.addEventListener('click', () => {
-    userPaused = !userPaused;
-    syncFxButton();
-    if (userPaused) {
-      stopAnimationLoop();
-      ctx.clearRect(0, 0, width, height);
-    } else {
-      startAnimationLoop();
-    }
-  });
+  if (els.toggleFxBtn) {
+    els.toggleFxBtn.addEventListener('click', () => {
+      userPaused = !userPaused;
+      syncFxButton();
+      if (userPaused) {
+        stopAnimationLoop();
+        ctx.clearRect(0, 0, width, height);
+      } else {
+        startAnimationLoop();
+      }
+    });
+  }
 
-  els.launchBtn.addEventListener('click', launchFestiveSalvo);
+  if (els.launchBtn) {
+    els.launchBtn.addEventListener('click', launchFestiveSalvo);
+  }
 
   document.addEventListener('pointerdown', (event) => {
     if (event.button !== 0 && event.pointerType === 'mouse') return;
