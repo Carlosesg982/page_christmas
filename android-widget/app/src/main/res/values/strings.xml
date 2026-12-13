@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Navidad 2026 Widget</string>
+    <string name="widget_name">Navidad 2026 (4x1)</string>
+    <string name="widget_description">Cuenta regresiva navideña compacta 4x1 con listón carmesí y dorado en vivo.</string>
+    <string name="web_countdown_url">https://github.com/Carlosesg982/page_christmas</string>
+    <string name="manual_pin_toast">Mantén presionada tu pantalla de inicio → Widgets → Navidad 2026 (4x1).</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="crimson_rich">#8B0000</color>
+    <color name="crimson_deep">#5C0406</color>
+    <color name="crimson_velvet">#3A0204</color>
+    <color name="gold_classic">#D4AF37</color>
+    <color name="gold_bright">#F0C243</color>
+    <color name="gold_champagne">#FCE8A6</color>
+    <color name="pine_dark">#133B1E</color>
+    <color name="pine_light">#2E7D42</color>
+    <color name="parchment_light">#FDF8F0</color>
+    <color name="parchment_warm">#F5EFE0</color>
+    <color name="festive_white">#FFFDF9</color>
+</resources>

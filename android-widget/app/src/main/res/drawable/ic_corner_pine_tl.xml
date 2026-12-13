@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp"
+    android:height="32dp"
+    android:viewportWidth="44"
+    android:viewportHeight="32">
+
+    <!-- Pine needles / branches top-left -->
+    <path
+        android:fillColor="#133B1E"
+        android:pathData="M0,0 L28,0 Q20,10 10,16 Q4,22 0,28 Z" />
+    <path
+        android:fillColor="#2E7D42"
+        android:pathData="M2,2 L21,2 Q15,9 8,14 Q3,18 2,23 Z" />
+
+    <!-- Fine pine twig strokes -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4,4 L18,12 M10,2 L23,7 M3,11 L12,19"
+        android:strokeColor="#2E7D42"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.4" />
+
+    <!-- Red holly berries -->
+    <path
+        android:fillColor="#C62828"
+        android:pathData="M11,8m-2.1,0a2.1,2.1 0,1 1,4.2 0a2.1,2.1 0,1 1,-4.2 0" />
+    <path
+        android:fillColor="#8B0000"
+        android:pathData="M15,10m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0" />
+    <path
+        android:fillColor="#C62828"
+        android:pathData="M8,13m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0" />
+
+    <!-- Warm micro-lights -->
+    <path
+        android:fillColor="#FFF6C8"
+        android:pathData="M21,5m-1.3,0a1.3,1.3 0,1 1,2.6 0a1.3,1.3 0,1 1,-2.6 0" />
+    <path
+        android:fillColor="#FFF6C8"
+        android:pathData="M6,20m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0" />
+</vector>

@@ -1,0 +1,58 @@
+name: Build Android Widget APK
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'android-widget/**'
+      - '.github/workflows/build-android-widget.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build Release APK
+        run: gradle -p android-widget assembleRelease --no-daemon
+
+      - name: Prepare and verify APK
+        run: |
+          cp android-widget/app/build/outputs/apk/release/app-release.apk navidad-widget-4x1.apk
+          test -s navidad-widget-4x1.apk
+          ls -lh navidad-widget-4x1.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: navidad-widget-4x1-apk
+          path: navidad-widget-4x1.apk
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view widget-latest >/dev/null 2>&1; then
+            gh release upload widget-latest navidad-widget-4x1.apk --clobber
+          else
+            gh release create widget-latest navidad-widget-4x1.apk \
+              --title "Widget Android 4x1 — Navidad 2026" \
+              --notes "APK instalable del Widget Android compacto 4x1 (Versión 4) para Cuenta Regresiva de Navidad."
+          fi

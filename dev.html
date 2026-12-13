@@ -113,12 +113,13 @@
     }
 
     /* Focus visible accesible */
-    :where(a, button):focus-visible {
+    :where(a, button, summary):focus-visible {
       outline: 3px solid var(--gold-champagne);
       outline-offset: 3px;
     }
 
-    .parchment-card :where(a, button):focus-visible {
+    .parchment-card :where(a, button, summary):focus-visible,
+    .apk-guide summary:focus-visible {
       outline: 3px solid var(--crimson-deep);
       outline-offset: 3px;
       box-shadow: 0 0 0 6px var(--gold-bright);
@@ -1046,6 +1047,145 @@
       }
     }
 
+    /* Descarga de Widget Android 4x1 (.apk) y guía */
+    .apk-download-box {
+      margin: 4px auto 0;
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-apk {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: clamp(0.9rem, 2.2vw, 0.98rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--festive-white);
+      text-decoration: none;
+      background: linear-gradient(135deg, #A80A12 0%, #8B0000 50%, #5C0406 100%);
+      border: 2px solid #D4AF37;
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(252, 232, 166, 0.48);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.22s ease, border-color 0.2s ease;
+    }
+
+    .btn-apk::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 0%, rgba(252, 232, 166, 0.38) 50%, transparent 100%);
+      transform: skewX(-18deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+
+    .btn-apk:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-bright);
+      box-shadow:
+        0 14px 26px rgba(0, 0, 0, 0.44),
+        0 0 18px rgba(240, 194, 67, 0.36),
+        inset 0 1px 0 rgba(252, 232, 166, 0.62);
+    }
+
+    .btn-apk:hover::before {
+      left: 145%;
+    }
+
+    .btn-apk:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-apk-icon {
+      flex: 0 0 auto;
+    }
+
+    .apk-guide {
+      width: 100%;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(253, 248, 240, 0.96) 0%, rgba(245, 239, 224, 0.96) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.72);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 8px 20px rgba(18, 0, 2, 0.28);
+      color: var(--crimson-deep);
+      text-align: left;
+    }
+
+    .apk-guide summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--crimson-deep);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .apk-guide summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .apk-guide summary::after {
+      content: "";
+      flex: 0 0 auto;
+      width: 9px;
+      height: 9px;
+      border-right: 2.2px solid var(--crimson-deep);
+      border-bottom: 2.2px solid var(--crimson-deep);
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform 0.2s ease;
+    }
+
+    .apk-guide[open] summary::after {
+      transform: rotate(-135deg) translateY(-2px);
+    }
+
+    .apk-guide[open] summary {
+      border-bottom: 1px solid rgba(212, 175, 55, 0.42);
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .apk-steps {
+      margin: 0;
+      padding: 12px 18px 14px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #4D1012;
+    }
+
+    .apk-steps strong {
+      color: var(--crimson-deep);
+    }
+
     /* Footer sutil */
     .site-footer {
       position: relative;
@@ -1091,6 +1231,9 @@
 
       .btn,
       .btn::before,
+      .btn-apk,
+      .btn-apk::before,
+      .apk-guide summary::after,
       .widget-fireworks-btn,
       .widget-toggle-btn,
       .android-phone-frame {
@@ -1603,6 +1746,34 @@
           <div class="android-gesture-bar" aria-hidden="true"></div>
         </div>
       </div>
+
+      <div class="apk-download-box">
+        <a
+          class="btn-apk"
+          href="https://github.com/Carlosesg982/page_christmas/releases/download/widget-latest/navidad-widget-4x1.apk"
+          download="navidad-widget-4x1.apk"
+          rel="noopener noreferrer"
+        >
+          <svg class="btn-apk-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="3" width="12" height="19" rx="2.5" />
+            <path d="M9.5 3 8.2 1.4" />
+            <path d="M14.5 3 15.8 1.4" />
+            <path d="M12 8v6.5" />
+            <path d="M9.2 12 12 14.8 14.8 12" />
+            <path d="M10 18.5h4" />
+          </svg>
+          <span>Descargar Widget Android 4x1 (.apk)</span>
+        </a>
+
+        <details class="apk-guide">
+          <summary>¿Cómo instalar el widget en Android?</summary>
+          <ol class="apk-steps">
+            <li>Tocá <strong>Descargar Widget Android 4x1 (.apk)</strong> y abrí el archivo descargado para instalarlo (si Android lo solicita, permití <em>Instalar apps desconocidas</em>).</li>
+            <li>Abrí la app <strong>Navidad 2026 Widget</strong> y tocá <strong>Agregar Widget 4x1 a mi pantalla</strong> (o mantené presionada tu pantalla de inicio → <em>Widgets</em> → <em>Navidad 2026</em>).</li>
+            <li>¡Listo! Vas a ver la cuenta regresiva en vivo en tu escritorio de Android.</li>
+          </ol>
+        </details>
+      </div>
     </section>
   </main>
 
@@ -2016,8 +2187,8 @@
         const target = event.target;
         if (!(target instanceof Element)) return;
 
-        // No disparar si se tocó un botón, enlace, la tarjeta de pergamino, el widget o el toggle
-        if (target.closest('button, a, .parchment-card, .android-widget-4x1, .widget-toggle, .site-footer')) {
+        // No disparar si se tocó un botón, enlace, la tarjeta de pergamino, descarga/guía, el widget o el toggle
+        if (target.closest('button, a, details, summary, .apk-download-box, .parchment-card, .android-widget-4x1, .widget-toggle, .site-footer')) {
           return;
         }
 
