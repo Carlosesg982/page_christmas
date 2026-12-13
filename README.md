@@ -4,11 +4,24 @@ Página web festiva de cuenta regresiva en tiempo real para Navidad, creada con 
 
 ## ✨ Características
 
-- **Cuenta regresiva en vivo** hasta el 25 de diciembre a las `00:00` (hora local), con modo celebración *"¡Feliz Navidad!"* durante todo el 25/12 y reinicio automático hacia el año siguiente.
-- **Fuegos artificiales navideños + nieve en `<canvas>`**: 4 patrones festivos (*Estrella de Navidad*, *Corona Navideña*, *Cascada Dorada* y *Copo de Nieve*), lanzamiento interactivo al tocar el cielo, botón de ráfaga y soporte para `prefers-reduced-motion`.
-- **Instalación PWA para Android**: detecta dispositivos Android y muestra el botón *"Descargar la cuenta regresiva en tu celular"* conectado a `beforeinstallprompt`, más un modal con pasos manuales como fallback (incluyendo aviso si se abre desde WhatsApp/Instagram).
-- **Soporte offline**: Service Worker (`sw.js`) con caché de activos e íconos PNG reales (`192×192`, `512×512` y `maskable`).
-- **Listo para Vercel**: incluye `vercel.json` con headers adecuados para `sw.js` y `manifest.webmanifest`.
+- **Home público (`index.html`)**: cuenta regresiva dinámica en vivo hacia el próximo 25 de diciembre (cualquier año) a las `00:00` (hora local), con estado de celebración *"¡Feliz Navidad {año}!"* estrictamente durante todo el 25 de diciembre (`00:00` a `23:59` hora local) y retorno automático el 26/12 hacia el año siguiente.
+- **Fuegos artificiales solo el 25/12 en Home**: en `index.html`, los fuegos artificiales en `<canvas>` (4 patrones festivos: *Estrella de Navidad*, *Corona Navideña*, *Cascada Dorada* y *Copo de Nieve*) no se disparan fuera del 25 de diciembre (ni al cargar, ni automáticos, ni al tocar el cielo), cuentan con estallido ampliado y responsivo, respetan `prefers-reduced-motion` y se detienen limpiamente a las `00:00` del 26/12.
+- **Ruta de validación `/dev` (`dev.html`)**: entorno de pruebas disponible cualquier día con controles para lanzar fuegos artificiales, pausar/reanudar animaciones, tocar el cielo, botón toggle *"Ver mensaje Feliz Navidad 🎄"* sincronizado con la tarjeta principal y el Widget Android 4x1, más vista previa del Widget Android 4x1.
+- **Arquitectura compartida y PWA**:
+  - Módulo vanilla sin dependencias [`christmas-core.js`](./christmas-core.js) compartido entre vistas.
+  - Botón de descarga del **Widget Android 4x1** (`.apk`, código fuente en `android-widget/`) e instalación PWA para Android (`beforeinstallprompt` + modal con pasos manuales como fallback).
+  - Soporte offline mediante Service Worker (`sw.js`, caché `navidad-pwa-v5`) sin sobrescribir el caché de `./index.html` al visitar `/dev`.
+  - Configuración de despliegue en `vercel.json` con headers adecuados para `sw.js` y `manifest.webmanifest`.
+
+## 🧪 Tests unitarios
+
+El proyecto incluye una suite de tests nativa con Node.js (sin dependencias externas):
+
+```bash
+node --test tests/christmas-core.test.js
+```
+
+Ejecuta 11 tests que validan la lógica de fechas, cuenta regresiva, estado de celebración del 25/12 y comportamiento de `christmas-core.js`.
 
 ## 🚀 Despliegue en Vercel
 

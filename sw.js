@@ -1,8 +1,9 @@
-const CACHE_NAME = 'navidad-pwa-v4';
+const CACHE_NAME = 'navidad-pwa-v5';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
+  './christmas-core.js',
   './styles.css',
   './app.js',
   './manifest.webmanifest',
@@ -47,7 +48,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response && response.ok) {
+          if (response && response.ok && (url.pathname === '/' || url.pathname.endsWith('/index.html'))) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
           }
